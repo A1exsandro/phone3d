@@ -47,21 +47,11 @@ function WebgiViewer() {
     await viewer.addPlugin(new TonemapPlugin(true))
     await viewer.addPlugin(GammaCorrectionPlugin)
     await viewer.addPlugin(SSRPlugin)
-    await viewer.addPlugin(SSAOPlugin)
-    // await viewer.addPlugin(DiamondPlugin)
-    // await viewer.addPlugin(FrameFadePlugin)
-    // await viewer.addPlugin(GLTFAnimationPlugin)
-    // await viewer.addPlugin(GroundPlugin)
-    await viewer.addPlugin(BloomPlugin)
-    // await viewer.addPlugin(TemporalAAPlugin)
-    // await viewer.addPlugin(AnisotropyPlugin)
-    // and many more...
-  
-
-    // This must be called once after all plugins are added.
+    await viewer.addPlugin(SSAOPlugin) 
+    await viewer.addPlugin(BloomPlugin) 
+ 
     viewer.renderer.refreshPipeline()
-
-    // Import and add a GLB file.
+ 
     await manager.addFromPath("scene-black.glb");
 
     viewer.getPlugin(TonemapPlugin).config.clipBackground = true;
